@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualisasi Pengeluaran & Anggaran</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Visualisasi Pengeluaran & Anggaran</h1>
+      <button id="themeToggle" class="btn-theme">🌙 Mode Gelap</button>
+    </header>
+
+    <!-- Kartu Set Budget / Modal Awal -->
+    <div class="card budget-input-card">
+      <h2>Set Anggaran Bulanan / Modal</h2>
+      <div class="budget-input-row">
+        <span class="currency-prefix">Rp</span>
+        <input type="number" id="budgetInput" placeholder="cth. 400000" min="0">
+        <button id="setBudgetBtn" class="btn-primary">Set Anggaran</button>
+      </div>
+      <p id="budgetStatus" class="budget-status"></p>
+    </div>
+
+    <!-- Kartu Sisa Saldo -->
+    <div class="card balance-card">
+      <h2>SISA SALDO</h2>
+      <div id="totalBalance" class="balance-amount">Rp0</div>
+      <p id="balanceDetail" class="balance-detail">Total Pengeluaran: Rp0 &nbsp;|&nbsp; Modal: Rp0</p>
+    </div>
+
+    <div class="grid-layout">
+      <!-- Form Input Transaksi -->
+      <div class="card">
+        <h3>Tambah Transaksi</h3>
+        <form id="transactionForm">
+          <div class="form-group">
+            <label for="itemName">Nama Item</label>
+            <input type="text" id="itemName" placeholder="cth. Cilok" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="amount">Jumlah (Rp)</label>
+            <input type="number" id="amount" step="0.01" placeholder="cth. 15000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Kategori</label>
+            <select id="category">
+              <option value="Makanan">Makanan</option>
+              <option value="Transportasi">Transportasi</option>
+              <option value="Hiburan">Hiburan</option>
+              <option value="custom">+ Tambah Kategori Kustom...</option>
+            </select>
+          </div>
+
+          <!-- Input Tersembunyi untuk Kategori Kustom -->
+          <div class="form-group hidden" id="customCategoryGroup">
+            <label for="customCategory">Nama Kategori Kustom</label>
+            <input type="text" id="customCategory" placeholder="cth. Tagihan">
+          </div>
+
+          <button type="submit" class="btn-primary">Tambah Transaksi</button>
+        </form>
+      </div>
+
+      <!-- Grafik Pengeluaran -->
+      <div class="card">
+        <h3>Pengeluaran per Kategori</h3>
+        <div class="chart-container">
+          <canvas id="spendingChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daftar Transaksi -->
+    <div class="card list-card">
+      <div class="list-header">
+        <h3>Transaksi</h3>
+        <div class="sort-container">
+          <label for="sortBy">Urutkan:</label>
+          <select id="sortBy">
+            <option value="newest">Terbaru</option>
+            <option value="highest">Jumlah Terbesar</option>
+            <option value="lowest">Jumlah Terkecil</option>
+          </select>
+        </div>
+      </div>
+      
+      <div id="transactionList" class="transaction-list">
+        <!-- Item daftar dirender melalui JS -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
